@@ -1,3 +1,5 @@
+# game-project-angular
+
 # Mini Game Portal
 
 Angular 22 + Bootstrap 5.3 mini-game project.
