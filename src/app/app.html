@@ -1,0 +1,35 @@
+<nav class="navbar navbar-expand-lg navbar-dark portal-nav sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" routerLink="/">
+      <span class="brand-icon">🎮</span>
+      Mini Game Portal
+    </a>
+
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#portalNav"
+            aria-controls="portalNav" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="portalNav">
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" routerLink="/" routerLinkActive="active"
+           [routerLinkActiveOptions]="{ exact: true }">Home</a>
+        <a class="nav-link" routerLink="/games/tic-tac-toe" routerLinkActive="active">Tic-Tac-Toe</a>
+        <a class="nav-link" routerLink="/games/number-guess" routerLinkActive="active">Number Guess</a>
+        <a class="nav-link" routerLink="/games/memory" routerLinkActive="active">Memory</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <router-outlet />
+</main>
+
+<footer class="portal-footer">
+  <div class="container d-flex justify-content-between flex-wrap gap-2">
+    <span>Mini Game Portal</span>
+    <span>Angular {{ year }} • Bootstrap 5.3</span>
+  </div>
+</footer>

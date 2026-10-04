@@ -1,0 +1,44 @@
+<section class="container py-5">
+  <div class="game-shell">
+    <a routerLink="/" class="text-decoration-none text-secondary">← Back to games</a>
+
+    <div class="game-board p-4 p-md-5 mt-3">
+      <div class="text-center mb-4">
+        <div class="fs-1 mb-2">❌⭕</div>
+        <h1 class="fw-bold">Tic-Tac-Toe</h1>
+
+        @if (winner()) {
+          <div class="alert alert-success mt-3 mb-0">
+            Player <strong>{{ winner() }}</strong> wins! 🎉
+          </div>
+        } @else if (isDraw()) {
+          <div class="alert alert-warning mt-3 mb-0">It's a draw!</div>
+        } @else {
+          <p class="text-secondary mb-0">
+            Player <strong>{{ currentPlayer() }}</strong>'s turn
+          </p>
+        }
+      </div>
+
+      <div class="board mx-auto">
+        @for (cell of board(); track $index) {
+          <button
+            type="button"
+            class="cell"
+            [class.x]="cell === 'X'"
+            [class.o]="cell === 'O'"
+            [disabled]="!!cell || !!winner()"
+            (click)="play($index)">
+            {{ cell }}
+          </button>
+        }
+      </div>
+
+      <div class="text-center mt-4">
+        <button class="btn btn-dark px-4" type="button" (click)="reset()">
+          New Game
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

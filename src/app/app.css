@@ -1,0 +1,25 @@
+.portal-nav {
+  background: #111827;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .18);
+}
+
+.brand-icon {
+  font-size: 1.35rem;
+}
+
+.nav-link {
+  color: #cbd5e1 !important;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #fff !important;
+}
+
+.portal-footer {
+  margin-top: 4rem;
+  padding: 1.5rem 0;
+  background: #111827;
+  color: #94a3b8;
+  font-size: .9rem;
+}

@@ -1,0 +1,44 @@
+.memory-grid {
+  width: min(100%, 520px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.memory-card {
+  position: relative;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: .9rem;
+  background: #312e81;
+  color: #fff;
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  font-weight: 800;
+  transform-style: preserve-3d;
+  transition: transform .25s ease, background .25s ease;
+}
+
+.memory-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.memory-card .card-back {
+  display: none;
+}
+
+.memory-card.flipped {
+  background: #eef2ff;
+  color: #111827;
+}
+
+.memory-card.flipped .card-front {
+  display: none;
+}
+
+.memory-card.flipped .card-back {
+  display: inline;
+}
+
+.memory-card.matched {
+  background: #dcfce7;
+}

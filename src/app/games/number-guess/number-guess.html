@@ -1,0 +1,46 @@
+<section class="container py-5">
+  <div class="game-shell">
+    <a routerLink="/" class="text-decoration-none text-secondary">← Back to games</a>
+
+    <div class="game-board p-4 p-md-5 mt-3">
+      <div class="text-center">
+        <div class="fs-1 mb-2">🔢</div>
+        <h1 class="fw-bold">Number Guess</h1>
+        <p class="text-secondary">Can you find the secret number?</p>
+
+        <div class="alert" [class.alert-success]="status() === 'won'"
+             [class.alert-primary]="status() === 'playing'">
+          {{ message() }}
+        </div>
+
+        <div class="row justify-content-center my-4">
+          <div class="col-sm-8 col-md-5">
+            <label for="guess" class="form-label fw-semibold">Your Guess</label>
+            <input
+              id="guess"
+              type="number"
+              class="form-control form-control-lg text-center"
+              min="1"
+              max="100"
+              [(ngModel)]="guess"
+              [disabled]="status() === 'won'"
+              (keyup.enter)="submitGuess()">
+          </div>
+        </div>
+
+        <p class="text-secondary">Attempts: <strong>{{ attempts() }}</strong></p>
+
+        <div class="d-flex justify-content-center gap-2">
+          <button class="btn btn-primary px-4" type="button"
+                  [disabled]="status() === 'won'"
+                  (click)="submitGuess()">
+            Guess
+          </button>
+          <button class="btn btn-outline-dark px-4" type="button" (click)="reset()">
+            New Game
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,74 @@
+<section class="hero py-5">
+  <div class="container py-lg-5">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <span class="badge text-bg-light text-dark rounded-pill px-3 py-2 mb-3">ANGULAR MINI PROJECT</span>
+        <h1 class="display-4 fw-bold mb-3">Play. Build. Improve.</h1>
+        <p class="lead text-white-50 mb-4">
+          A small game portal built with Angular 22 and Bootstrap.
+          Start with simple games and keep adding your own.
+        </p>
+        <a routerLink="/games/tic-tac-toe" class="btn btn-light btn-lg px-4">
+          Start Playing <span class="ms-2">→</span>
+        </a>
+      </div>
+
+      <div class="col-lg-5 d-flex justify-content-center">
+        <div class="hero-orb d-flex align-items-center justify-content-center">
+          <div class="display-1">🎮</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="d-flex justify-content-between align-items-end mb-4">
+    <div>
+      <p class="text-primary fw-semibold mb-1">GAME LIBRARY</p>
+      <h2 class="fw-bold mb-1">Choose a game</h2>
+      <p class="text-secondary mb-0">More games can be added as separate Angular components.</p>
+    </div>
+    <span class="badge text-bg-dark">{{ games.length }} Games</span>
+  </div>
+
+  <div class="row g-4">
+    @for (game of games; track game.route) {
+      <div class="col-md-6 col-lg-4">
+        <div class="game-card p-4 d-flex flex-column">
+          <div class="game-icon mb-4">{{ game.icon }}</div>
+
+          <div class="d-flex justify-content-between gap-2 mb-2">
+            <h3 class="h5 fw-bold mb-0">{{ game.title }}</h3>
+            <span class="badge rounded-pill text-bg-{{ game.accent }}">{{ game.difficulty }}</span>
+          </div>
+
+          <p class="text-secondary flex-grow-1">{{ game.description }}</p>
+
+          <a [routerLink]="game.route" class="btn btn-outline-dark w-100">
+            Play Game
+          </a>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="container pb-5">
+  <div class="bg-white rounded-4 shadow-sm p-4 p-lg-5">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <h3 class="fw-bold">What you can practice</h3>
+        <p class="text-secondary mb-lg-0">
+          Standalone components, Angular routing, lazy loading, signals/state,
+          event handling, forms, timers, reusable UI and responsive Bootstrap layouts.
+        </p>
+      </div>
+      <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+        <span class="badge rounded-pill text-bg-light border me-1">Angular</span>
+        <span class="badge rounded-pill text-bg-light border me-1">TypeScript</span>
+        <span class="badge rounded-pill text-bg-light border">Bootstrap</span>
+      </div>
+    </div>
+  </div>
+</section>

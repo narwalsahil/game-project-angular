@@ -1,0 +1,43 @@
+<section class="container py-5">
+  <div class="game-shell">
+    <a routerLink="/" class="text-decoration-none text-secondary">← Back to games</a>
+
+    <div class="game-board p-4 p-md-5 mt-3">
+      <div class="text-center mb-4">
+        <div class="fs-1 mb-2">🧠</div>
+        <h1 class="fw-bold">Memory Match</h1>
+        <p class="text-secondary mb-2">
+          Match all six pairs. Moves: <strong>{{ moves() }}</strong>
+        </p>
+        <span class="badge text-bg-primary">{{ matchedPairs() }} / 6 pairs matched</span>
+      </div>
+
+      <div class="memory-grid mx-auto">
+        @for (card of cards(); track card.id) {
+          <button
+            type="button"
+            class="memory-card"
+            [class.flipped]="card.flipped || card.matched"
+            [class.matched]="card.matched"
+            [disabled]="card.matched"
+            (click)="flipCard(card.id)">
+            <span class="card-front">?</span>
+            <span class="card-back">{{ card.icon }}</span>
+          </button>
+        }
+      </div>
+
+      @if (matchedPairs() === 6) {
+        <div class="alert alert-success text-center mt-4 mb-0">
+          You matched everything in {{ moves() }} moves! 🎉
+        </div>
+      }
+
+      <div class="text-center mt-4">
+        <button class="btn btn-dark px-4" type="button" (click)="reset()">
+          New Game
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
